@@ -1,0 +1,93 @@
+/* Portfolio reading and navigation refinements */
+html { scroll-padding-top: 24px; }
+body { overflow-x: clip; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 4px;
+}
+.project-index {
+  position: static;
+  z-index: auto;
+  flex-direction: row;
+  align-items: center;
+  background: transparent;
+  box-shadow: none;
+  text-transform: none;
+  font-family: var(--sans);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: -36px 0 54px;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+}
+.project-index a {
+  display: inline-flex;
+  gap: 7px;
+  align-items: baseline;
+  font-size: 13px;
+}
+.project-index a span { color: var(--rust); font: 10px var(--mono); }
+.project-index a:hover, .gallery-controls button:hover:not(:disabled) { color: var(--rust); }
+.work .project-feature { min-width: 0; margin-bottom: clamp(48px, 8vw, 120px); }
+.work .project-feature:last-child { margin-bottom: 0; }
+.work .project-info { min-width: 0; }
+.work .project-info h3 { font-size: clamp(36px, 4.2vw, 64px); overflow-wrap: anywhere; }
+.work .project-info > p:not(.eyebrow) { max-width: 40em; }
+.work .meta { font-size: 11px; line-height: 1.6; }
+.work .pdf-viewer { min-width: 0; }
+.work .page-spread {
+  max-height: none;
+  overflow: visible;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.work .page-spread.single-page { grid-template-columns: minmax(0, 1fr); }
+.spread-page { position: relative; min-width: 0; }
+.spread-page:hover { transform: none; }
+.spread-page img { width: 100%; height: auto; }
+.page-number {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 5px;
+  background: #eee9dfeb;
+  color: var(--ink);
+  font: 10px var(--mono);
+}
+.gallery-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #d5d0c7;
+  border-top: 1px solid var(--line);
+  font: 11px var(--mono);
+}
+.gallery-controls button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 7px 12px;
+  cursor: pointer;
+  font: inherit;
+}
+.gallery-controls button:disabled { opacity: .45; cursor: default; }
+.work .ux-project { grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr); }
+.work .ux-embed { width: 100%; max-width: none; height: clamp(560px, 62vw, 800px); margin: 0; background: #d5d0c7; }
+.work .ux-prototype { width: 100%; height: 100%; min-height: 0; max-width: 540px; }
+.about-copy { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .project-index { margin: -12px 0 30px; gap: 8px 16px; }
+  .work .project-feature, .work .ux-project { grid-template-columns: minmax(0, 1fr); }
+  .work .project-info h3 { font-size: clamp(32px, 9vw, 46px); }
+  .work .page-spread { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work .page-spread.single-page { grid-template-columns: minmax(0, 1fr); }
+  .work .ux-embed { height: min(76vh, 700px); min-height: 440px; }
+  .about-copy { text-align: left; }
+  .gallery-controls { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
